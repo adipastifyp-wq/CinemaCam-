@@ -13,6 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o CinemaCam.zip -d src
+      - name: Ikon sendiri
+        run: |
+          for e in png jpg; do
+            if [ -f icon.$e ]; then
+              mkdir -p src/app/src/main/res/drawable-nodpi
+              cp icon.$e src/app/src/main/res/drawable-nodpi/ic_user.$e
+              echo '<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_user" android:inset="17%"/>' > src/app/src/main/res/drawable/ic_fg.xml
+              break
+            fi
+          done
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
